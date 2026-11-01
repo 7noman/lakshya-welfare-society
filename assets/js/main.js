@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeaderScroll();
   initCopyActions();
   bindConfigData();
+  initCopyrightYear();
 });
 
 /**
@@ -168,4 +169,31 @@ function bindConfigData() {
 
 function getNestedValue(obj, path) {
   return path.split('.').reduce((acc, part) => acc && acc[part], obj);
+}
+
+/**
+ * Dynamic Copyright Year
+ * Updates footer copyright notices with the current calendar year dynamically.
+ */
+function initCopyrightYear() {
+  const currentYear = new Date().getFullYear();
+  const yearElements = document.querySelectorAll('.current-year, #currentYear, [data-current-year]');
+  
+  if (yearElements.length > 0) {
+    yearElements.forEach(el => {
+      el.textContent = currentYear;
+    });
+  } else {
+    // Fallback: update any footer copyright text if specific span is missing
+    document.querySelectorAll('.footer-bottom p').forEach(p => {
+      if (p.textContent.includes('Lakshya Welfare Society') && p.textContent.includes('All rights reserved')) {
+        p.innerHTML = `&copy; <span class="current-year" id="currentYear">${currentYear}</span> Lakshya Welfare Society. All rights reserved.`;
+      }
+    });
+  }
+}
+
+// Immediate execution if DOM is already ready
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
+  initCopyrightYear();
 }

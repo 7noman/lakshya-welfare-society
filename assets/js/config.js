@@ -15,6 +15,7 @@ const LAKSHYA_CONFIG = {
     shortName: "Lakshya Welfare Society",
     founder: "Dr. Riaz Ahmad",
     foundedYear: 2011,
+    currentYear: new Date().getFullYear(),
     foundedText: "Founded in 2011",
     sinceText: "Since 2011",
     location: "Chandoi, Pilibhit, Uttar Pradesh, India",
