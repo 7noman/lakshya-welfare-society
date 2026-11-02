@@ -519,6 +519,30 @@
   color: #8E9F98;
 }
 
+.footer-bottom p {
+  color: #B2C4BD;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.footer-copyright {
+  color: #B2C4BD;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.footer-bottom a {
+  color: #A3B5AE;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-bottom a:hover {
+  color: var(--color-surface);
+  text-decoration: underline;
+}
+
 @media (min-width: 768px) {
   .footer-bottom {
     flex-direction: row;
@@ -531,4 +555,6 @@
   max-width: 60ch;
   line-height: 1.5;
   color: #A3B5AE;
+  margin-top: var(--space-2);
+  margin-bottom: 0;
 }
