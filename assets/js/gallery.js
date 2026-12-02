@@ -13,7 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
  */
 function initGalleryFilters() {
   const filterBtns = document.querySelectorAll('.gallery-filter-btn');
-  const galleryItems = document.querySelectorAll('.gallery-item');
+  const mainGrid = document.getElementById('mainGalleryGrid');
+  const galleryItems = mainGrid
+    ? mainGrid.querySelectorAll('.gallery-item')
+    : document.querySelectorAll('.gallery-item');
 
   if (!filterBtns.length || !galleryItems.length) return;
 
